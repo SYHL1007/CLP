@@ -1,0 +1,31 @@
+# config.yaml
+data:
+  raw_candidates: "datasets/Art_train_candidates.json"
+  raw_val: "datasets/Art_train_targets_800.json"
+  raw_test: "datasets/Art_and_Entertainment_test.json"
+  
+  out_vocab: "data/processed/Art_category_vocab.json"
+  
+  meta_candidates: "data/processed/Art_candidates_meta.json"
+  meta_val: "data/processed/Art_val_targets_meta.json"
+  meta_test: "data/processed/Art_test_targets_meta.json"
+  
+  embed_candidates: "data/processed/Art_candidates_embeds.pt"
+  embed_val: "data/processed/Art_val_targets_embeds.pt"
+  embed_test: "data/processed/Art_test_targets_embeds.pt"
+  
+  result_val: "data/results/Art_val_top50_retrieval.json"
+  result_test: "data/results/Art_test_top50_retrieval.json"
+
+model:
+  encoder_name_or_path: "facebook/contriever-msmarco" 
+  max_length: 512
+  batch_size: 256
+  device: "cuda"
+
+retrieval:
+  top_k: 50
+  rerank_top_n: 800
+  smoothing_epsilon: 1.0e-6
+  alpha: 0.4  
+  num_workers: 8 
